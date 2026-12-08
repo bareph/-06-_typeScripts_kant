@@ -1,8 +1,76 @@
+// // useState: 값이 변경되면 화면을 갱신하는 상태 변수를 만드는 함수
+// // Hook: react 프로세스 중간 가로채기하는 기능 use___
+// import { useState } from "react";
+// import type { Menu } from "./types";
+
+// export default function App() {
+//   // const [변수, 변수를 변경하는 함수명] = useState(초기값);
+//   const [count, setCount] = useState(0);  // 선언 또는 정의
+//   return (
+//     <div>
+//       {/* 현재  count 값 표시 */}
+//       <h1>카운트: {count}</h1>
+//       {/* 버튼 클릭시 setCount 함수로 count 변수를 +1 => hook => 화면은 부분 갱신 */}
+//       <button className="rounded ml-2 mt-2 border px-3 py-1
+//       hover:bg-blue-200"
+//         onClick={() => setCount(count + 1)}>
+//         + 1 증가
+//       </button>
+//       <button className="rounded ml-2 mt-2 border px-3 py-1
+//       hover:bg-red-200"
+//         onClick={() => setCount(count - 1)}>
+//         - 1 감소
+//       </button>
+//     </div>
+//   );
+// }
+
 // 메뉴 데이터 가져오기
 import { menus } from "./data";
-import MeniCard from "./MenuCard";
+import MenuCard from "./MenuCard";
+import type { CartItem, Menu } from "./types";
+import { useState } from "react";
 
 function App() {
+  // 장바구니 상태 (처음에 빈 배열)
+  // const[T, setMethod] = useState<T>(초기값)
+  const [cart, setCart] = useState<CartItem[]>([]);
+
+  function addMenu(menu: Menu) {
+    setCart((prev) => {
+      const next: CartItem[] = [];
+      // 이미 담긴 메뉴인지 여부 확인
+      let found: boolean = false;
+
+      // 기존 장바구니에서 하나씩 꺼내어 새 배열에 옮김
+      for (const item of prev) {
+        next.push({ menu: item.menu, quantity: item.quantity + 1 });
+        found = true;
+      }
+      if (!found) {
+        next.push({ menu: menu, quantity: 1 });
+      }
+    });
+  }
+
+  // MenuCasrd의 onAdd 함수가 호출되면 자동으로 호출될 함수
+  // 메뉴 담기 : 이전에 담기 메뉴가 있으면 수량 +1
+  function addMenu(menu: Menu) {
+    setCart((prev) => {
+      const exists = prev.some((item) => item.menu.id == menu.id);
+      if (exists) {
+        return prev.map((item) =>
+          item.menu.id === menu.id
+            ? { ...item, quantity: item.quantity + 1 }
+            : item,
+        );
+      }
+      // 처음 담은 메뉴
+      return [...prev, { menu, quantity: 1 }]
+    })
+  }
+  // 합계 금액 계산
+  const total = cart.reduce((sum, item) => sum + item.menu.price * item.quantity, 0)
 
   return (
     <div className="min-h-screen bg-stone-100 text-stone-800">
@@ -22,7 +90,7 @@ function App() {
           <section className="grid gap-4 sm:grid-cols-2">
             {/* 메뉴 카드 1장 */}
             {menus.map((menu) => (
-              <MeniCard key={menu.id} menu={menu} />
+              <MenuCard key={menu.id} menu={menu} onAdd={addMenu} />
             ))}
           </section>
         </div>
@@ -30,11 +98,20 @@ function App() {
         {/* 오른쪽 1칸: 장바구니 */}
         <aside className="h-fit rounded-2xl bg-white p-5 shadow-sm">
           <h2 className="text-lg font-bold">장바구니</h2>
-          {/* 빈 장바구니 안내 */}
-          <p className="mt-2 text-stone-500">메뉴를 담아 보세요.</p>
+          {/* 비어있을 경우 안내 문구 */}
+          {cart.length === 0 && <p>장바구니가 비어있습니다.</p>}
+
+          {cart.map((item) => (
+            <p key={item.menu.id} >
+              {item.menu.name} x {item.quantity}
+            </p>
+          ))}
+
+          {/* 합계 금액 */}
+          <p className="">합계:{total.toLocaleString()}원</p>
         </aside>
       </main>
-    </div>
+    </div >
 
   );
 }

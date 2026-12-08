@@ -1,56 +1,50 @@
-// 1. type mark
-const name: string = "americano";
+// 1. 변수 타입 표기
+const name: string = "아메리카노";
 const price: number = 3000;
-const size: string = "tall"
+const size: string = "tall";
 
 let quantity: number = 2;
 quantity = quantity + 1;
 
-// 2. sequence mark
+// 2. 배열 타입
 const prices: number[] = [3000, 4000];
 console.log(prices);
 
-// 3. function parameter's type, return type(함수 매개 변수의 타입, 반환 타입)
+// 3. 함수 매개변수의 타입, 반환 타입
 function total(price: number, quantity: number): number {
     return price * quantity;
 }
 
 console.log(total(price, quantity));
 
-// 4. type creation(타입 생성)
-
-
-// 4-1. type category creation(| union)
-export type Category = "coffee" | "tea" | "icecream";
-
-// 4-2. menu creation
-export type Menu = {
-    id: number;
-    nmae: string;
-    price: number;
-    category: Category;
-};
-
-// 4-3. shopping cart creation
-export type CartItem = {
-    menu: Menu;
-    quantity: number;
-};
-
-// 5. map : 배열에서 element를 하나씩 꺼내서 새로운 배열을 생성
+// 4) map : 배열에서 요소(Element)를 하나씩 꺼내서 새로운 배열을 생성
 const nums: number[] = [1, 2, 3];
-const double: number[] = nums.map((n) => n * 2)
-console.log(nums, double)
+const double: number[] = nums.map((n) => n * 2); // [2, 4, 6]
+console.log(nums, double);
 
 // 객체 배열
 const drinks = [
     { name: "아메리카노", price: 3000 },
     { name: "레몬티", price: 4000 },
-]
+];
 
 // 이름만 추출 -> ["아메리카노", "레몬티"]
 const names: string[] = drinks.map((drink) => drink.name);
-const labels = drinks.map((drink) => `${drink.name}, ${drink.price}원`);
+console.log(names);
 
-console.log(names)
-console.log(labels)
+const labels: string[] = drinks.map(
+    (drink) => `${drink.name} ${drink.price}원`,
+);
+console.log(labels);
+
+// spread syntax
+// const item = {a:1, b:2};
+// {...item} // {a:1, b:2}
+// {...item, b:3}  // {a:1, b:2, b:3} -> {a:1, b:3}
+
+// {menu:아아, quantity:1}
+// {...item, quantity:2} // {menu:아아, quantity:1, quantiry:2} -> {menu:아아, quantiry:2}
+
+// reduce 문법
+const scores = [10, 20, 30];
+const scoreSum = scores.reduce((sum, score) => sum + score, 0);
