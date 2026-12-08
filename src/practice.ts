@@ -36,3 +36,21 @@ export type CartItem = {
     menu: Menu;
     quantity: number;
 };
+
+// 5. map : 배열에서 element를 하나씩 꺼내서 새로운 배열을 생성
+const nums: number[] = [1, 2, 3];
+const double: number[] = nums.map((n) => n * 2)
+console.log(nums, double)
+
+// 객체 배열
+const drinks = [
+    { name: "아메리카노", price: 3000 },
+    { name: "레몬티", price: 4000 },
+]
+
+// 이름만 추출 -> ["아메리카노", "레몬티"]
+const names: string[] = drinks.map((drink) => drink.name);
+const labels = drinks.map((drink) => `${drink.name}, ${drink.price}원`);
+
+console.log(names)
+console.log(labels)

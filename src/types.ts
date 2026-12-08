@@ -2,7 +2,7 @@
 
 
 // 4-1. type category creation(| union)
-export type Category = "coffee" | "tea" | "icecream";
+export type Category = "coffee" | "tea";
 
 // 4-2. menu creation
 export type Menu = {

@@ -1,3 +1,5 @@
+// 메뉴 데이터 가져오기
+import { menus } from "./data";
 import MeniCard from "./MenuCard";
 
 function App() {
@@ -19,9 +21,9 @@ function App() {
           {/* 메뉴 카드 목록: 작은 화면 1열, sm(640px~) 2열 */}
           <section className="grid gap-4 sm:grid-cols-2">
             {/* 메뉴 카드 1장 */}
-            <MeniCard />
-            <MeniCard />
-            <MeniCard />
+            {menus.map((menu) => (
+              <MeniCard key={menu.id} menu={menu} />
+            ))}
           </section>
         </div>
 
